@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import NavItem from "./NavItem"; // default export ile
+import NavItem from "./NavItem";
 
 interface DesktopNavProps {
   navItems: string[];
@@ -18,12 +18,12 @@ export function DesktopNav({ navItems, subItemsData }: DesktopNavProps) {
   const handleMouseLeave = () => {
     setTimeout(() => {
       setActiveDropdown({ item: null, subItems: null });
-    }, 100); // slight delay for better UX
+    }, 150);
   };
 
   return (
     <div
-      className="relative hidden md:flex items-center space-x-8"
+      className="relative hidden md:flex items-center space-x-6"
       onMouseLeave={handleMouseLeave}
     >
       {navItems.map((item) => (
@@ -32,9 +32,7 @@ export function DesktopNav({ navItems, subItemsData }: DesktopNavProps) {
           item={item}
           subItems={subItemsData[item]}
           isActive={activeDropdown.item === item}
-          onHover={(item, subItems) =>
-            setActiveDropdown({ item, subItems })
-          }
+          onHover={(item, subItems) => setActiveDropdown({ item, subItems })}
         />
       ))}
 
@@ -44,21 +42,22 @@ export function DesktopNav({ navItems, subItemsData }: DesktopNavProps) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 z-50 bg-black text-white p-6 shadow-lg border border-white/20 w-full max-w-[1200px] mx-auto grid grid-cols-4 gap-6"
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="absolute top-full left-0 z-50 bg-black/80 backdrop-blur-md text-white p-6 shadow-xl border border-white/10 rounded-xl w-full max-w-[1000px] mx-auto grid grid-cols-3 gap-6"
             onMouseEnter={() => setActiveDropdown(activeDropdown)}
           >
-            <h3 className="col-span-4 text-lg font-semibold text-white mb-4">
+            <h3 className="col-span-3 text-lg font-semibold text-white mb-4">
               {activeDropdown.item}
             </h3>
             {activeDropdown.subItems.map((sub, idx) => (
-              <a
+              <motion.a
                 key={idx}
                 href="#"
-                className="text-white hover:text-gray-300 text-sm font-medium transition-colors"
+                className="text-white hover:text-gray-200 text-sm font-medium transition-colors duration-300 hover:bg-white/10 p-2 rounded-md"
+                whileHover={{ scale: 1.03 }}
               >
                 {sub}
-              </a>
+              </motion.a>
             ))}
           </motion.div>
         )}

@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Logo } from "./components/navbar/Logo";
-import { DesktopNav } from "./components/navbar/DesktopNav";
-import { AuthButtons } from "./components/navbar/AuthButtons";
-import { IconButtons } from "./components/navbar/IconButtons";
-import { MobileMenu } from "./components/navbar/MobileMenu";
+import { Logo } from "../components/navbar/Logo";
+import { DesktopNav } from "../components/navbar/DesktopNav";
+import { AuthButtons } from "../components/navbar/AuthButtons";
+import { IconButtons } from "../components/navbar/IconButtons";
+import { MobileMenu } from "../components/navbar/MobileMenu";
 
 // Define nav items and meaningful subitems
 const navItems = ["Business", "Services", "Events", "Research", "Support"];
@@ -17,7 +17,7 @@ const subItemsData = {
     "Corporate Partnerships",
     "Market Insights",
     "Business Strategy",
-    "International Trade"
+    "International Trade",
   ],
   Services: [
     "Consulting & Advisory",
@@ -25,7 +25,7 @@ const subItemsData = {
     "Marketing Services",
     "Financial Planning",
     "Legal & Compliance",
-    "Customer Success"
+    "Customer Success",
   ],
   Events: [
     "Conferences & Summits",
@@ -33,7 +33,7 @@ const subItemsData = {
     "Webinars",
     "Networking Events",
     "Trade Shows",
-    "Product Launches"
+    "Product Launches",
   ],
   Research: [
     "Market Research",
@@ -41,7 +41,7 @@ const subItemsData = {
     "Consumer Behavior",
     "Tech Trends",
     "Case Studies",
-    "Reports & Whitepapers"
+    "Reports & Whitepapers",
   ],
   Support: [
     "Help Center",
@@ -49,7 +49,7 @@ const subItemsData = {
     "Live Chat",
     "Technical Support",
     "Documentation",
-    "Community Forum"
+    "Community Forum",
   ],
 };
 
@@ -58,10 +58,10 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className="sticky top-0 z-50 w-full bg-black text-white border-b border-white/20 shadow-md"
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 60 }}
+      className="fixed top-4 z-50 w-[95%] max-w-[1400px] left-1/2 -translate-x-1/2 bg-black/20 text-white border border-white/10 shadow-lg rounded-xl backdrop-blur-md"
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 100, damping: 20 }}
     >
       <div className="container mx-auto flex items-center justify-between px-6 py-4">
         {/* Logo + Left nav */}
@@ -72,7 +72,12 @@ export default function Navbar() {
 
         {/* Mobile menu button */}
         <div className="md:hidden flex items-center">
-          <button onClick={() => setMobileOpen(!mobileOpen)}>
+          <motion.button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="p-2 rounded-full hover:bg-white/10 transition-all duration-300"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-6 h-6 text-white"
@@ -87,7 +92,7 @@ export default function Navbar() {
                 d="M4 6h16M4 12h16M4 18h16"
               />
             </svg>
-          </button>
+          </motion.button>
         </div>
 
         {/* Right nav */}

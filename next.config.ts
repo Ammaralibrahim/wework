@@ -1,7 +1,13 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    domains: [
+      "images.unsplash.com",
+      "plus.unsplash.com",
+      "st4.depositphotos.com",
+    ],
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;

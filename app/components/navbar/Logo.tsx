@@ -11,7 +11,7 @@ export function Logo() {
         alt="Logo"
         width={50}
         height={50}
-        className="object-contain"
+        className="object-contain rounded-full"
         priority
       />
     </Link>

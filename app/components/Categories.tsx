@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
@@ -58,67 +58,61 @@ const categories = [
 
 export default function Categories() {
   const [showAll, setShowAll] = useState(false);
-
   const visibleCategories = showAll ? categories : categories.slice(0, 6);
 
   return (
     <section className="bg-black text-white py-20 px-6">
-      {/* Üst kısım */}
-      <div className="container mx-auto flex items-center justify-between mb-8">
-        <span className="uppercase text-sm tracking-wide text-white/60">
-          Categories
-        </span>
-
+      {/* Üst Başlık */}
+      <div className="container mx-auto flex items-center justify-between mb-12">
+        <h2 className="text-3xl font-bold tracking-tight">Categories</h2>
         <Button
-          variant="ghost"
-          className="flex items-center gap-2 text-black bg-white cursor-pointer rounded-none group"
           onClick={() => setShowAll(!showAll)}
+          className="flex items-center gap-2 text-black bg-white hover:bg-gray-200 transition-all rounded-xl px-5 py-2"
         >
           {showAll ? "Show Less" : "View All Categories"}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            className="size-4"
-          >
-            <path
-              fillRule="evenodd"
-              d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z"
-              clipRule="evenodd"
-            />
-          </svg>
         </Button>
       </div>
 
       {/* Grid */}
-      <div className="container mx-auto grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
-        {visibleCategories.map((cat, idx) => (
-          <motion.div
-            key={cat.title}
-            className="relative h-32 rounded-xl overflow-hidden group"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.05, type: "spring", stiffness: 80 }}
-          >
-            <img
-              src={cat.img}
-              alt={cat.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-            />
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-              <h3 className="text-lg font-semibold text-white text-center px-2">
-                {cat.title}
-              </h3>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      <motion.div
+        layout
+        className="container mx-auto grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+      >
+        <AnimatePresence>
+          {visibleCategories.map((cat, idx) => (
+            <motion.div
+              key={cat.title}
+              layout
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 40 }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              className="relative h-48 rounded-2xl overflow-hidden group shadow-lg cursor-pointer"
+            >
+              <Image
+                src={cat.img}
+                alt={cat.title}
+                fill
+                className="object-cover group-hover:scale-110 transition-transform duration-500"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end justify-center p-4">
+                <h3 className="text-lg font-semibold text-white text-center">
+                  {cat.title}
+                </h3>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
 
-      {/* Alt buton ortalanmış */}
-      <div className="flex justify-center mt-10">
+      {/* Alt Buton */}
+      <div className="flex justify-center mt-12">
         <Button
-          className="flex items-center gap-2 text-white bg-transparent hover:bg-transparent cursor-pointer underline rounded-none group"
           onClick={() => setShowAll(!showAll)}
+          className="flex items-center gap-2 text-white bg-transparent border border-white/30 hover:bg-white/10 transition-all rounded-full px-6 py-2"
         >
           {showAll ? "Show Less" : "View All Categories"}
         </Button>
